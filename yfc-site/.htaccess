@@ -1,0 +1,31 @@
+# Настройки для хостинга на Apache (большинство хостингов в Кыргызстане).
+# На Netlify / Vercel / GitHub Pages этот файл просто игнорируется.
+
+ErrorDocument 404 /404.html
+AddDefaultCharset UTF-8
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # http -> https
+  RewriteCond %{HTTPS} off
+  RewriteCond %{HTTP:X-Forwarded-Proto} !https
+  RewriteRule ^ https://youthfirstconcern.kg%{REQUEST_URI} [L,R=301]
+
+  # www.youthfirstconcern.kg -> youthfirstconcern.kg
+  RewriteCond %{HTTP_HOST} ^www\.youthfirstconcern\.kg$ [NC]
+  RewriteRule ^ https://youthfirstconcern.kg%{REQUEST_URI} [L,R=301]
+
+  # /index.html -> /
+  RewriteCond %{THE_REQUEST} \s/index\.html[\s?] [NC]
+  RewriteRule ^index\.html$ / [L,R=301]
+</IfModule>
+
+# Кэширование картинок, стилей и скриптов
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType image/jpeg "access plus 1 month"
+  ExpiresByType image/png "access plus 1 month"
+  ExpiresByType text/css "access plus 1 week"
+  ExpiresByType application/javascript "access plus 1 week"
+</IfModule>
