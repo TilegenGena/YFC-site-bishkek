@@ -7,6 +7,9 @@ AddDefaultCharset UTF-8
 <IfModule mod_rewrite.c>
   RewriteEngine On
 
+  # Проверочные файлы Let's Encrypt не перенаправляем — иначе сертификат не выпустится
+  RewriteRule ^\.well-known/ - [L]
+
   # http -> https
   RewriteCond %{HTTPS} off
   RewriteCond %{HTTP:X-Forwarded-Proto} !https
